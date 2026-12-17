@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil. | Product demo</title>
+  <meta name="description" content="Clickable Hasil. product demo with sample data: demand forecast, smart purchasing, inventory, distribution, invoice check and insights.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <style type="text/tailwindcss">
+    @layer components {
+      .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sprout focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
+      .btn-primary { @apply bg-forest text-white shadow-soft hover:bg-pine; }
+      .btn-ghost { @apply bg-white text-ink ring-1 ring-forest/15 hover:ring-forest/40; }
+      .btn-leaf { @apply bg-leaf text-pine hover:bg-white; }
+      .btn-sm { @apply px-3.5 py-2 text-xs; }
+      .card { @apply min-w-0 rounded-2xl bg-white ring-1 ring-slate-200/80 shadow-soft; }
+      .card-title { @apply font-display text-base font-semibold text-ink; }
+      .side-link { @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/65 transition hover:bg-white/5 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf; }
+      .side-link.active { @apply bg-white/10 text-white; }
+      .th { @apply whitespace-nowrap px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-400; }
+      .td { @apply whitespace-nowrap px-4 py-3.5 text-sm text-slate-600; }
+      .seg { @apply rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-600 ring-1 ring-slate-200 transition hover:text-forest hover:ring-forest/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sprout; }
+      .seg.active { @apply bg-forest text-white ring-forest hover:text-white; }
+      .qty { @apply w-28 rounded-lg border-0 bg-white px-3 py-2 text-right text-sm font-semibold text-ink ring-1 ring-slate-300 focus:outline-none focus:ring-2 focus:ring-sprout disabled:bg-slate-50 disabled:text-slate-500; }
+      .icon-btn { @apply grid h-10 w-10 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-forest focus:outline-none focus-visible:ring-2 focus-visible:ring-sprout; }
+    }
+    .ico { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .num { font-variant-numeric: tabular-nums; }
+    [data-view] { animation: viewIn .28s ease both; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    #tour-ring { box-shadow: 0 0 0 9999px rgba(10, 42, 34, .58), 0 0 0 3px #A8D46F; transition: top .25s ease, left .25s ease, width .25s ease, height .25s ease; }
+    #tour-pop { transition: top .25s ease, left .25s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      [data-view] { animation: none; }
+      #tour-ring, #tour-pop { transition: none; }
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-700 antialiased">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="32" fill="#1F6350"/>
+    <path fill="#A8D46F" d="M7.9 21.1C21 21 30.5 26.5 33.3 36.1L35 41v5.3C19 46.3 7.9 37 7.9 21.1Z"/>
+    <path fill="#A8D46F" d="M57.7 12.1C45 15 36 25 33.3 36.1l3.3 4.9 1.6 5C50 42.5 57.7 31 57.7 12.1Z"/>
+    <rect x="35.1" y="42" width="3.1" height="13" fill="#A8D46F"/>
+    <path d="M20.6 31.6 33.3 42.7M48.6 25.6 34.8 41v6.5" fill="none" stroke="#1F6350" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="20.6" cy="31.6" r="3.3" fill="#1F6350"/>
+    <circle cx="48.6" cy="25.6" r="3.3" fill="#1F6350"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M19 9l-5 5-4-4-3 3"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16ZM3.3 7l8.7 5 8.7-5M12 22V12"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10ZM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3ZM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7M16 17h6v-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17M16 7h6v6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1ZM9 12l2 2 4-4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.17-2.83L3 3M15 9l6-6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9V3Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2M16 14v6M8 14v6M12 16v6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4M2 7h20v2a3 3 0 0 1-5 2.200A3 3 0 0 1 12 11.200 3 3 0 0 1 7 11.200 3 3 0 0 1 2 9Z"/></symbol>
+</svg>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-forest focus:shadow-lift">Skip to content</a>
+
+<div class="flex h-screen overflow-hidden">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-pine transition-transform duration-300 lg:static lg:translate-x-0" aria-label="Demo navigation">
+    <div class="flex items-center justify-between px-5 pb-4 pt-5">
+      <a href="index.html" class="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf" aria-label="Hasil. home">
+        <svg class="h-9 w-9" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="font-display text-xl font-semibold text-white">Hasil<span class="text-leaf">.</span></span>
+      </a>
+      <button type="button" data-action="menu-close" class="grid h-9 w-9 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white lg:hidden" aria-label="Close menu"><svg class="ico h-5 w-5"><use href="#i-x"/></svg></button>
+    </div>
+
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-2">
+      <div class="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/35">Operations</div>
+      <a href="#overview" data-nav="overview" class="side-link"><svg class="ico h-[18px] w-[18px]"><use href="#i-grid"/></svg>Overview</a>
+      <a href="#forecast" data-nav="forecast" class="side-link"><svg class="ico h-[18px] w-[18px]"><use href="#i-chart"/></svg>Demand Forecast</a>
+      <a href="#purchasing" data-nav="purchasing" class="side-link"><svg class="ico h-[18px] w-[18px]"><use href="#i-cart"/></svg>Smart Purchasing</a>
+      <a href="#inventory" data-nav="inventory" class="side-link"><svg class="ico h-[18px] w-[18px]"><use href="#i-box"/></svg>Inventory</a>
+      <a href="#distribution" data-nav="distribution" class="side-link"><svg class="ico h-[18px] w-[18px]"><use href="#i-split"/></svg>Distribution<span id="nav-surplus" class="num ml-auto rounded-full bg-leaf/20 px-2 py-0.5 text-[11px] font-semibold text-leaf"></span></a>
+      <a href="#invoices" data-nav="invoices" class="side-link"><svg class="ico h-[18px] w-[18px]"><use href="#i-file"/></svg>Invoice Check<span id="nav-invoices" class="num ml-auto rounded-full bg-amber-400/20 px-2 py-0.5 text-[11px] font-semibold text-amber-300"></span></a>
+      <div class="px-3 pb-2 pt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/35">Analysis</div>
+      <a href="#insights" data-nav="insights" class="side-link"><svg class="ico h-[18px] w-[18px]"><use href="#i-bars"/></svg>Insights</a>
+    </nav>
+
+    <div class="space-y-3 p-4">
+      <div class="rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10">
+        <div class="flex items-center gap-2 text-sm font-semibold text-white"><svg class="ico h-4 w-4 text-leaf"><use href="#i-spark"/></svg>New here?</div>
+        <p class="mt-1.5 text-xs leading-relaxed text-white/60">Take the five-step tour of how Hasil. turns a forecast into action.</p>
+        <button type="button" data-action="tour-start" class="btn btn-leaf btn-sm mt-3 w-full"><svg class="ico h-3.5 w-3.5"><use href="#i-play"/></svg>Start guided tour</button>
+      </div>
+      <a href="index.html" class="side-link !py-2"><svg class="ico h-4 w-4"><use href="#i-back"/></svg>Back to site</a>
+    </div>
+  </aside>
+  <div id="backdrop" data-action="menu-close" class="fixed inset-0 z-30 hidden bg-pine/60 lg:hidden"></div>
+
+  <!-- MAIN COLUMN -->
+  <div class="flex min-w-0 flex-1 flex-col">
+
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-forest px-4 py-2 text-xs text-white/85">
+      <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-leaf"></span><span><strong class="font-semibold text-white">Demo mode.</strong> Sample data for a fictional wholesaler. Nothing is saved or sent.</span></span>
+      <span class="flex items-center gap-3">
+        <button type="button" data-action="tour-start" class="font-semibold text-leaf underline-offset-4 hover:underline focus:outline-none focus-visible:underline">Start guided tour</button>
+        <button type="button" data-action="reset" class="inline-flex items-center gap-1 font-medium text-white/70 underline-offset-4 hover:text-white hover:underline focus:outline-none focus-visible:underline"><svg class="ico h-3 w-3"><use href="#i-reset"/></svg>Reset demo</button>
+      </span>
+    </div>
+
+    <header class="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 lg:px-8">
+      <button type="button" data-action="menu-open" class="icon-btn -ml-2 lg:hidden" aria-label="Open menu"><svg class="ico h-5 w-5"><use href="#i-menu"/></svg></button>
+      <div class="min-w-0">
+        <h1 id="view-title" class="truncate font-display text-lg font-semibold text-ink sm:text-xl">Overview</h1>
+        <p id="view-sub" class="hidden truncate text-xs text-slate-500 sm:block"></p>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <label class="relative hidden md:block">
+          <span class="sr-only">Search views and produce</span>
+          <svg class="ico pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"><use href="#i-search"/></svg>
+          <input id="search" type="search" placeholder="Jump to a view or produce" class="w-56 rounded-full border-0 bg-slate-100 py-2 pl-9 pr-4 text-sm text-ink placeholder-slate-400 ring-1 ring-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-sprout xl:w-64">
+        </label>
+        <span class="hidden items-center gap-1.5 rounded-full bg-mist px-3 py-2 text-xs font-medium text-forest ring-1 ring-forest/10 xl:flex"><svg class="ico h-3.5 w-3.5"><use href="#i-pin"/></svg>Klang Central Warehouse</span>
+        <span class="hidden items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-medium text-slate-600 ring-1 ring-slate-200 sm:flex"><svg class="ico h-3.5 w-3.5"><use href="#i-calendar"/></svg><span id="today-label"></span></span>
+        <a href="#overview" data-action="show-alerts" class="icon-btn relative" aria-label="View alerts"><svg class="ico h-5 w-5"><use href="#i-bell"/></svg><span class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-white"></span></a>
+        <div class="flex items-center gap-2.5 pl-1">
+          <span class="grid h-9 w-9 place-items-center rounded-full bg-forest text-xs font-semibold text-white">NA</span>
+          <span class="hidden leading-tight lg:block"><span class="block text-sm font-semibold text-ink">Nur Aisyah</span><span class="block text-[11px] text-slate-500">Operations Manager</span></span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1 overflow-y-auto" tabindex="-1">
+      <div class="mx-auto max-w-[1400px] p-4 sm:p-6 lg:p-8">
+        <section data-view="overview" aria-label="Overview" hidden></section>
+        <section data-view="forecast" aria-label="Demand forecast" hidden></section>
+        <section data-view="purchasing" aria-label="Smart purchasing" hidden></section>
+        <section data-view="inventory" aria-label="Inventory" hidden></section>
+        <section data-view="distribution" aria-label="Distribution" hidden></section>
+        <section data-view="invoices" aria-label="Invoice check" hidden></section>
+        <section data-view="insights" aria-label="Insights" hidden></section>
+        <noscript><p class="rounded-2xl bg-white p-6 text-sm text-slate-600 ring-1 ring-slate-200">The demo needs JavaScript. Please enable it and reload this page.</p></noscript>
+        <p class="mt-8 text-center text-[11px] text-slate-400">Hasil. prototype for Venture Grand Prix 2026 by TehOLimauAis. All names, quantities and prices on this page are sample data.</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-pine/60 p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="modal-card" class="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-lift sm:rounded-3xl"></div>
+</div>
+
+<!-- DRAWER -->
+<div id="drawer-wrap" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div data-action="drawer-close" class="absolute inset-0 bg-pine/60"></div>
+  <div id="drawer" class="absolute inset-y-0 right-0 flex w-full max-w-2xl translate-x-full flex-col bg-white shadow-lift transition-transform duration-300"></div>
+</div>
+
+<!-- TOUR -->
+<div id="tour" class="fixed inset-0 z-[70] hidden" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+  <div id="tour-ring" class="pointer-events-none fixed rounded-2xl"></div>
+  <div id="tour-pop" class="fixed w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl bg-white p-5 shadow-lift ring-1 ring-forest/10">
+    <div class="flex items-center justify-between">
+      <span id="tour-step" class="num text-[11px] font-semibold uppercase tracking-[0.16em] text-sprout"></span>
+      <button type="button" data-action="tour-end" class="grid h-7 w-7 place-items-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-ink" aria-label="Close tour"><svg class="ico h-4 w-4"><use href="#i-x"/></svg></button>
+    </div>
+    <h2 id="tour-title" class="mt-1 font-display text-lg font-semibold text-ink"></h2>
+    <p id="tour-text" class="mt-1.5 text-sm leading-relaxed text-slate-600"></p>
+    <div class="mt-4 flex items-center justify-between">
+      <div id="tour-dots" class="flex gap-1.5"></div>
+      <div class="flex gap-2">
+        <button type="button" id="tour-back" data-action="tour-back" class="btn btn-ghost btn-sm">Back</button>
+        <button type="button" id="tour-next" data-action="tour-next" class="btn btn-primary btn-sm">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="pointer-events-none fixed inset-x-3 top-3 z-[80] flex flex-col gap-2 lg:inset-x-auto lg:bottom-5 lg:left-[17.5rem] lg:top-auto lg:w-[22rem] lg:flex-col-reverse" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="assets/js/demo.js"></script>
+</body>
+</html>

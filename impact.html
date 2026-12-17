@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impact | Hasil.</title>
+  <meta name="description" content="The food waste and price volatility problem Hasil. addresses, what AI planning has achieved elsewhere, and how it supports national policy and the SDGs.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <style type="text/tailwindcss">
+    @layer components {
+      .wrap { @apply mx-auto max-w-7xl px-5 sm:px-6 lg:px-8; }
+      .eyebrow { @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-sprout; }
+      .h2 { @apply font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-tight text-ink leading-[1.15] sm:leading-[1.15]; }
+      .lead { @apply mt-4 text-base sm:text-lg text-slate-600 leading-relaxed; }
+      .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sprout focus-visible:ring-offset-2; }
+      .btn-primary { @apply bg-forest text-white shadow-soft hover:bg-pine; }
+      .btn-ghost { @apply bg-white text-ink ring-1 ring-forest/15 hover:ring-forest/40; }
+      .btn-leaf { @apply bg-leaf text-pine hover:bg-white; }
+      .card { @apply rounded-2xl bg-white ring-1 ring-forest/10 shadow-soft; }
+      .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-medium text-ink ring-1 ring-forest/15; }
+      .tag { @apply inline-flex items-center rounded-full bg-dew px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-forest; }
+      .icon-box { @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-dew text-forest; }
+      .navlink { @apply text-sm font-medium text-slate-600 transition hover:text-forest; }
+      .cmp td, .cmp th { @apply px-4 py-3.5 text-center; }
+      .cmp td:first-child, .cmp th:first-child { @apply text-left; }
+      .yes { @apply mx-auto h-5 w-5 text-sprout; }
+      .part { @apply mx-auto h-5 w-5 text-amber-500; }
+      .no { @apply mx-auto h-5 w-5 text-slate-300; }
+      .field { @apply w-full rounded-xl border-0 bg-white/10 px-4 py-3 text-sm text-white placeholder-white/50 ring-1 ring-white/20 focus:outline-none focus:ring-2 focus:ring-leaf; }
+    }
+    .ico { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .num { font-variant-numeric: tabular-nums; }
+    .bg-grid {
+      background-image: linear-gradient(to right, rgba(19,74,60,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(19,74,60,.07) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 72%);
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 72%);
+    }
+    .bg-grid-dark {
+      background-image: linear-gradient(to right, rgba(168,212,111,.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(168,212,111,.08) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 75%);
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 75%);
+    }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .floaty { animation: floaty 7s ease-in-out infinite; }
+    .floaty-2 { animation: floaty 8s ease-in-out -3s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .floaty, .floaty-2 { animation: none; }
+    }
+    section[id] { scroll-margin-top: 5rem; }
+  </style>
+</head>
+<body class="bg-white font-sans text-slate-700 antialiased">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="32" fill="#1F6350"/>
+    <path fill="#A8D46F" d="M7.9 21.1C21 21 30.5 26.5 33.3 36.1L35 41v5.3C19 46.3 7.9 37 7.9 21.1Z"/>
+    <path fill="#A8D46F" d="M57.7 12.1C45 15 36 25 33.3 36.1l3.3 4.9 1.6 5C50 42.5 57.700 31 57.7 12.1Z"/>
+    <rect x="35.100" y="42" width="3.1" height="13" fill="#A8D46F"/>
+    <path d="M20.6 31.6 33.300 42.700M48.6 25.6 34.800 41v6.500" fill="none" stroke="#1F6350" stroke-width="2.600" stroke-linecap="round"/>
+    <circle cx="20.600" cy="31.600" r="3.300" fill="#1F6350"/>
+    <circle cx="48.600" cy="25.600" r="3.300" fill="#1F6350"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M19 9l-5 5-4-4-3 3"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.050 2.050h2l2.660 12.420a2 2 0 0 0 2 1.580h9.780a2 2 0 0 0 1.950-1.570l1.650-7.430H5.120"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m7.500 4.270 9 5.150M21 8a2 2 0 0 0-1-1.730l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.730l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16ZM3.300 7l8.700 5 8.700-5M12 22V12"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.650a1 1 0 0 0-.220-.624l-3.480-4.350A1 1 0 0 0 17.520 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.800 6.100C15.500 5 17 4.480 19 2c1 2 2 4.180 2 8 0 5.500-4.780 10-10 10ZM2 21c0-3 1.850-5.360 5.080-6C9.500 14.520 12 13 13 12"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.730 18-8-14a2 2 0 0 0-3.480 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.730-3ZM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m22 17-8.500-8.500-5 5L2 7M16 17h6v-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m22 7-8.500 8.500-5-5L2 17M16 7h6v6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.900 5.800a2 2 0 0 0 1.300 1.300L21 12l-5.800 1.900a2 2 0 0 0-1.300 1.300L12 21l-1.900-5.800a2 2 0 0 0-1.300-1.300L3 12l5.800-1.900a2 2 0 0 0 1.300-1.300Z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.500 7.500-7.660 8.950a1 1 0 0 1-.670-.010C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.240-2.720a1.170 1.170 0 0 1 1.520 0C14.510 3.810 17 5 19 5a1 1 0 0 1 1 1ZM9 12l2 2 4-4"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M10 20c5.500-2.500.800-6.400 3-10M9.500 9.400c1.100.800 1.800 2.200 2.300 3.700-2 .400-3.500.400-4.800-.300-1.200-.600-2.300-1.900-3-4.200 2.800-.500 4.400 0 5.500.800ZM14.100 6a7 7 0 0 0-1.100 4c1.900-.100 3.300-.600 4.300-1.400 1-1 1.600-2.300 1.700-4.600-2.700.100-4 1-4.900 2Z"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.500 12c.940-3.460 4.940-6 8.500-6 3.560 0 6.060 2.540 7 6-.940 3.470-3.440 6-7 6s-7.560-2.530-8.500-6ZM18 12v.500M16 17.930a9.770 9.770 0 0 1 0-11.860M7 10.670C7 8 5.580 5.970 2.730 5.500c-1 1.500-1 5 .230 6.500-1.240 1.500-1.240 5-.230 6.500C5.580 18.030 7 16 7 13.330"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.500 14.500 0 0 0 0 20 14.500 14.500 0 0 0 0-20M2 12h20"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5M8 3H3v5M12 22v-8.300a4 4 0 0 0-1.170-2.830L3 3M15 9l6-6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9V3Z"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1ZM4 22v-7"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header id="nav" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition duration-300">
+  <div class="wrap flex h-16 items-center justify-between">
+    <a href="index.html" class="flex items-center" aria-label="Hasil. home"><img src="assets/logo.png" alt="Hasil." class="h-9 w-auto"></a>
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
+      <a class="navlink" href="product.html">Product</a>
+      <a class="navlink !font-semibold !text-forest" href="impact.html" aria-current="page">Impact</a>
+      <a class="navlink" href="pricing.html">Pricing</a>
+      <a class="navlink" href="investors.html">Investors</a>
+      <a class="navlink" href="company.html">Company</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="index.html#pilot" class="btn btn-ghost hidden !py-2.5 sm:inline-flex">Book a pilot</a>
+      <a href="demo.html" class="btn btn-primary !py-2.5">Try live demo <svg class="ico h-4 w-4"><use href="#i-arrow"/></svg></a>
+      <button id="menu-btn" class="grid h-10 w-10 place-items-center rounded-full text-ink ring-1 ring-forest/15 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg class="ico h-5 w-5"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="hidden border-t border-forest/10 bg-white lg:hidden" aria-label="Mobile">
+    <div class="wrap grid grid-cols-2 gap-x-6 gap-y-1 py-4">
+      <a class="navlink py-2" href="index.html">Home</a>
+      <a class="navlink py-2" href="product.html">Product</a>
+      <a class="navlink py-2 !font-semibold !text-forest" href="impact.html" aria-current="page">Impact</a>
+      <a class="navlink py-2" href="pricing.html">Pricing</a>
+      <a class="navlink py-2" href="investors.html">Investors</a>
+      <a class="navlink py-2" href="company.html">Company</a>
+      <a class="navlink py-2 !text-forest" href="index.html#pilot">Book a pilot</a>
+      <a class="navlink py-2 !text-forest" href="demo.html">Try live demo</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- PAGE HEADER -->
+<section class="relative overflow-hidden border-b border-forest/10 bg-white pb-14 pt-28 lg:pb-16 lg:pt-36">
+  <div class="bg-grid pointer-events-none absolute inset-0"></div>
+  <div class="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-leaf/25 blur-3xl"></div>
+  <div class="wrap relative grid items-end gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      <span class="eyebrow">Impact</span>
+      <h1 class="mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl sm:leading-[1.08] xl:text-6xl xl:leading-[1.06]">Less overbuying, less food waste, stronger margins<span class="text-sprout">.</span></h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">The problem Hasil. addresses, what AI planning has already achieved elsewhere, and how the work supports Malaysia's food security goals.</p>
+    </div>
+    <nav class="lg:col-span-4" aria-label="On this page">
+      <div class="rounded-2xl bg-white/80 p-5 ring-1 ring-forest/10 backdrop-blur">
+        <div class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">On this page</div>
+        <ol class="num mt-3 divide-y divide-forest/10 text-sm">
+          <li><a href="#problem" class="group flex items-center gap-3 py-2.5 font-medium text-ink transition hover:text-forest"><span class="text-xs text-sprout">01</span><span class="flex-1">The problem</span><svg class="ico h-4 w-4 rotate-90 text-slate-300 transition group-hover:text-forest"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="#benchmarks" class="group flex items-center gap-3 py-2.5 font-medium text-ink transition hover:text-forest"><span class="text-xs text-sprout">02</span><span class="flex-1">Industry benchmarks</span><svg class="ico h-4 w-4 rotate-90 text-slate-300 transition group-hover:text-forest"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="#national" class="group flex items-center gap-3 py-2.5 font-medium text-ink transition hover:text-forest"><span class="text-xs text-sprout">03</span><span class="flex-1">National impact</span><svg class="ico h-4 w-4 rotate-90 text-slate-300 transition group-hover:text-forest"><use href="#i-arrow"/></svg></a></li>
+        </ol>
+      </div>
+    </nav>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="py-20 lg:py-28">
+  <div class="wrap">
+    <div class="reveal max-w-3xl">
+      <span class="eyebrow">The problem</span>
+      <h2 class="h2 mt-3">Malaysia faces price spikes and food waste at the same time.</h2>
+      <p class="lead">Prices surge when supply runs short, and vegetables are dumped when it runs long. Both come from the same gap between what is bought and what can be sold.</p>
+    </div>
+
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="reveal card p-6">
+        <span class="tag !bg-red-50 !text-red-700">Price spike</span>
+        <h3 class="mt-4 text-sm font-medium text-slate-500">Tomato price surge</h3>
+        <div class="num mt-1 font-display text-4xl font-semibold text-ink">RM4 <span class="text-sprout">→</span> RM10</div>
+        <p class="mt-1 text-sm font-medium text-ink">per kg of tomatoes</p>
+        <p class="mt-3 text-sm text-slate-600">CNY demand stayed high while heavy rain cut Cameron Highlands supply.</p>
+        <p class="mt-4 border-t border-forest/10 pt-3 text-xs text-slate-400">News report · 22 Jan 2025</p>
+      </article>
+      <article class="reveal card p-6">
+        <span class="tag !bg-amber-50 !text-amber-700">National waste</span>
+        <h3 class="mt-4 text-sm font-medium text-slate-500">National food waste</h3>
+        <div class="num mt-1 font-display text-4xl font-semibold text-ink"><span data-count="6000">6,000</span> <span class="text-xl">tonnes</span></div>
+        <p class="mt-1 text-sm font-medium text-ink">of edible food wasted per day</p>
+        <p class="mt-3 text-sm text-slate-600">About 240 lorries every day, up from 5,000 tonnes.</p>
+        <p class="mt-4 border-t border-forest/10 pt-3 text-xs text-slate-400">NST · 15 Jun 2026</p>
+      </article>
+      <article class="reveal card p-6">
+        <span class="tag">Wholesale evidence</span>
+        <h3 class="mt-4 text-sm font-medium text-slate-500">Vegetable oversupply</h3>
+        <div class="num mt-1 font-display text-4xl font-semibold text-ink"><span class="text-xl">Up to</span> <span data-count="80">80</span>%</div>
+        <p class="mt-1 text-sm font-medium text-ink">of vegetable stock dumped</p>
+        <p class="mt-3 text-sm text-slate-600">By Peninsular wholesalers during gluts.</p>
+        <p class="mt-4 border-t border-forest/10 pt-3 text-xs text-slate-400">The Malaysian Insight · 5 Apr 2023</p>
+      </article>
+      <article class="reveal card p-6">
+        <span class="tag">Wholesale evidence</span>
+        <h3 class="mt-4 text-sm font-medium text-slate-500">Price collapse in Johor</h3>
+        <div class="num mt-1 font-display text-4xl font-semibold text-ink">30–50%</div>
+        <p class="mt-1 text-sm font-medium text-ink">vegetable price drop</p>
+        <p class="mt-3 text-sm text-slate-600">Caused by oversupply in the market.</p>
+        <p class="mt-4 border-t border-forest/10 pt-3 text-xs text-slate-400">NST · 18 Feb 2025</p>
+      </article>
+    </div>
+
+    <div class="reveal relative mt-6 overflow-hidden rounded-3xl bg-forest p-8 text-white sm:p-12">
+      <div class="bg-grid-dark pointer-events-none absolute inset-0"></div>
+      <div class="relative grid items-center gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-3"><span class="eyebrow !text-leaf">The root cause</span></div>
+        <p class="font-display text-2xl font-semibold leading-snug sm:text-4xl lg:col-span-9">Wholesalers buy without knowing what they can sell<span class="text-leaf">.</span></p>
+      </div>
+    </div>
+
+    <div class="mt-14">
+      <h3 class="reveal text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">If nothing changes</h3>
+      <div class="mt-5 grid gap-5 md:grid-cols-3">
+        <div class="reveal flex gap-4 rounded-2xl bg-mist p-6">
+          <span class="icon-box !bg-white"><svg class="ico h-5 w-5"><use href="#i-alert"/></svg></span>
+          <div><h4 class="font-display text-lg font-semibold text-ink">Food waste crisis</h4><p class="mt-1 text-sm text-slate-600">Rising waste threatens food security and the economy.</p></div>
+        </div>
+        <div class="reveal flex gap-4 rounded-2xl bg-mist p-6">
+          <span class="icon-box !bg-white"><svg class="ico h-5 w-5"><use href="#i-down"/></svg></span>
+          <div><h4 class="font-display text-lg font-semibold text-ink">Farmers lose out</h4><p class="mt-1 text-sm text-slate-600">Cameron Highlands farmers are forced to sell below cost.</p></div>
+        </div>
+        <div class="reveal flex gap-4 rounded-2xl bg-mist p-6">
+          <span class="icon-box !bg-white"><svg class="ico h-5 w-5"><use href="#i-globe"/></svg></span>
+          <div><h4 class="font-display text-lg font-semibold text-ink">More imports</h4><p class="num mt-1 text-sm text-slate-600"><strong class="text-ink"><span data-count="45.4" data-decimals="1">45.4</span>%</strong> vegetable self-sufficiency and a <strong class="text-ink">RM<span data-count="93.8" data-decimals="1">93.8</span>B</strong> food import bill.</p></div>
+        </div>
+      </div>
+      <p class="mt-6 text-xs leading-relaxed text-slate-400">Sources: Malay Mail (2025); NST (2026, 2025); The Malaysian Insight (5 Apr 2023); Bernama (2025); FMT (2025); The Star (2026); DOSM (2024–2026).</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENCHMARKS -->
+<section id="benchmarks" class="bg-mist py-20 lg:py-28">
+  <div class="wrap">
+    <div class="reveal max-w-3xl">
+      <span class="eyebrow">Industry benchmarks</span>
+      <h2 class="h2 mt-3">AI planning already cuts fresh-food waste elsewhere.</h2>
+      <p class="lead">These are published results from international deployments. They show what the approach can achieve and set the bar for our own pilot.</p>
+    </div>
+    <div class="num mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="reveal card p-7"><div class="font-display text-5xl font-semibold text-forest"><span data-count="30">30</span>%</div><p class="mt-3 font-medium text-ink">Higher forecast accuracy</p><p class="mt-1 text-sm text-slate-500">Paretos, fresh-produce wholesaler</p></div>
+      <div class="reveal card p-7"><div class="font-display text-5xl font-semibold text-forest"><span data-count="30">30</span>%</div><p class="mt-3 font-medium text-ink">Less fresh-food spoilage</p><p class="mt-1 text-sm text-slate-500">RELEX, Ametller Origen</p></div>
+      <div class="reveal card p-7"><div class="font-display text-5xl font-semibold text-forest"><span data-count="14.8" data-decimals="1">14.8</span>%</div><p class="mt-3 font-medium text-ink">Less retail food waste</p><p class="mt-1 text-sm text-slate-500">ReFED, retail AI ordering</p></div>
+      <div class="reveal card p-7"><div class="font-display text-5xl font-semibold text-forest"><span data-count="5">5</span>%</div><p class="mt-3 font-medium text-ink">Lower inventory levels</p><p class="mt-1 text-sm text-slate-500">Manhattan Associates, KeHE</p></div>
+    </div>
+    <p class="mt-4 text-xs text-slate-400">External industry benchmarks. Industry case studies are not Hasil. results.</p>
+  </div>
+</section>
+
+<!-- NATIONAL IMPACT -->
+<section id="national" class="py-20 lg:py-28">
+  <div class="wrap">
+    <div class="reveal max-w-3xl">
+      <span class="eyebrow">National impact</span>
+      <h2 class="h2 mt-3">Making better use of produce already grown in Malaysia.</h2>
+      <p class="lead">Hasil. aims to strengthen domestic food supply and supports national policy and three Sustainable Development Goals.</p>
+    </div>
+    <div class="mt-12 grid gap-5 md:grid-cols-2">
+      <div class="reveal card p-7"><span class="tag">DAN 2.0 · 2021–2030</span><h3 class="mt-4 font-display text-xl font-semibold text-ink">National Agrofood Policy</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Strengthens agrofood value chains by matching wholesale purchases with demand and reducing post-harvest losses. Future supplier forecasts support market-driven production planning.</p></div>
+      <div class="reveal card p-7"><span class="tag">Malaysia 4IR</span><h3 class="mt-4 font-display text-xl font-semibold text-ink">National 4IR Policy</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Digitalises purchasing and inventory management through AI forecasting and decision support, without replacing existing warehouse infrastructure.</p></div>
+    </div>
+    <div class="mt-5 grid gap-5 md:grid-cols-3">
+      <div class="reveal card overflow-hidden"><div class="h-2" style="background:#DDA63A"></div><div class="p-7"><div class="flex items-center gap-3"><span class="grid h-12 w-12 place-items-center rounded-xl font-display text-xl font-bold text-white" style="background:#DDA63A">2</span><h3 class="font-display text-lg font-semibold text-ink">Zero Hunger</h3></div><p class="mt-4 text-sm leading-relaxed text-slate-600">Improve food availability and reduce supply instability by keeping more marketable produce in circulation.</p></div></div>
+      <div class="reveal card overflow-hidden"><div class="h-2" style="background:#FD6925"></div><div class="p-7"><div class="flex items-center gap-3"><span class="grid h-12 w-12 place-items-center rounded-xl font-display text-xl font-bold text-white" style="background:#FD6925">9</span><h3 class="font-display text-lg font-semibold text-ink">Industry, Innovation and Infrastructure</h3></div><p class="mt-4 text-sm leading-relaxed text-slate-600">Accelerate digital adoption among agricultural SMEs through affordable predictive planning tools.</p></div></div>
+      <div class="reveal card overflow-hidden"><div class="h-2" style="background:#BF8B2E"></div><div class="p-7"><div class="flex items-center gap-3"><span class="grid h-12 w-12 place-items-center rounded-xl font-display text-xl font-bold text-white" style="background:#BF8B2E">12</span><h3 class="font-display text-lg font-semibold text-ink">Responsible Consumption, Target 12.3</h3></div><p class="mt-4 text-sm leading-relaxed text-slate-600">Reduce avoidable post-harvest food losses through smarter purchasing and stock allocation.</p></div></div>
+    </div>
+    <p class="mt-4 text-xs text-slate-400">Policy alignment does not imply government or UN endorsement.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="relative overflow-hidden bg-pine py-16 text-white lg:py-20">
+  <div class="bg-grid-dark pointer-events-none absolute inset-0"></div>
+  <div class="wrap relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+    <div class="reveal max-w-2xl">
+      <h2 class="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Buy what you can sell<span class="text-leaf">.</span></h2>
+      <p class="mt-3 text-white/70">We are looking for fresh-produce wholesalers to pilot Hasil. and measure food losses before and after.</p>
+    </div>
+    <div class="reveal flex flex-wrap items-center gap-x-3 gap-y-4">
+      <a href="index.html#pilot" class="btn btn-leaf">Book a pilot</a>
+      <a href="demo.html" class="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20"><svg class="ico h-4 w-4"><use href="#i-play"/></svg>Try the live demo</a>
+      <a href="pricing.html" class="inline-flex items-center gap-2 px-2 text-sm font-semibold text-leaf transition hover:text-white">Next: Pricing <svg class="ico h-4 w-4"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-[#0A2A22] py-14 text-sm text-white/60">
+  <div class="wrap">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Hasil. home"><svg class="h-9 w-9"><use href="#logo-mark"/></svg><span class="font-display text-2xl font-semibold text-white">Hasil<span class="text-leaf">.</span></span></a>
+        <p class="mt-4 max-w-sm">AI-powered demand and inventory optimisation for Malaysian fresh-produce wholesalers.</p>
+        <p class="mt-4 max-w-sm text-white/40">Farmers grow what the market needs, wholesalers buy what they can sell, and less food goes to waste.</p>
+      </div>
+      <div class="md:col-span-2"><div class="font-semibold text-white">Product</div><ul class="mt-4 space-y-2.5"><li><a class="hover:text-leaf" href="product.html">Product</a></li><li><a class="hover:text-leaf" href="pricing.html">Pricing</a></li><li><a class="hover:text-leaf" href="pricing.html#calculator">Savings calculator</a></li><li><a class="hover:text-leaf" href="demo.html">Live demo</a></li></ul></div>
+      <div class="md:col-span-2"><div class="font-semibold text-white">Company</div><ul class="mt-4 space-y-2.5"><li><a class="hover:text-leaf" href="impact.html">Impact</a></li><li><a class="hover:text-leaf" href="investors.html">Investors</a></li><li><a class="hover:text-leaf" href="company.html#team">Team</a></li><li><a class="hover:text-leaf" href="company.html#roadmap">Roadmap</a></li></ul></div>
+      <div class="md:col-span-3"><div class="font-semibold text-white">Get started</div><p class="mt-4">See how Hasil. would work in your warehouse.</p><a href="index.html#pilot" class="btn btn-leaf mt-4 !py-2.5">Book a pilot</a></div>
+    </div>
+    <div class="mt-12 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40">
+      <span>Built for Venture Grand Prix 2026 by team TehOLimauAis.</span>
+      <span>Prototype. Dashboard figures are sample data.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
